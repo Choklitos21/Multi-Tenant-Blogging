@@ -1,0 +1,121 @@
+﻿@model MyTenants.Application.DTOs.RegisterDto
+@{ ViewData["Title"] = "Crear cuenta"; Layout = null; }
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
+</head>
+<body class="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+
+<div class="w-full max-w-md">
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">MyTenants</h1>
+        <p class="text-gray-500 mt-2">Crea tu blog personal</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+        <form asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="mb-4 p-3 bg-red-50 text-red-700 rounded-lg text-sm">
+                </div>
+            }
+
+            <div class="space-y-5">
+                <div>
+                    <label asp-for="DisplayName" class="block text-sm font-medium text-gray-700 mb-1">
+                        Nombre completo
+                    </label>
+                    <input asp-for="DisplayName"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm
+                                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                                  transition" />
+                    <span asp-validation-for="DisplayName" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Email" class="block text-sm font-medium text-gray-700 mb-1">
+                        Correo electrónico
+                    </label>
+                    <input asp-for="Email" type="email"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm
+                                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                                  transition" />
+                    <span asp-validation-for="Email" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label asp-for="BlogName" class="block text-sm font-medium text-gray-700 mb-1">
+                        Nombre del blog
+                    </label>
+                    <input asp-for="BlogName"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm
+                                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                                  transition" />
+                    <span asp-validation-for="BlogName" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label asp-for="BlogSlug" class="block text-sm font-medium text-gray-700 mb-1">
+                        URL de tu blog
+                    </label>
+                    <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden
+                                focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-transparent">
+                        <span class="px-3 py-2.5 bg-gray-50 text-gray-500 text-sm border-r border-gray-300">
+                            /blog/
+                        </span>
+                        <input asp-for="BlogSlug"
+                               class="flex-1 px-3 py-2.5 text-sm focus:outline-none" />
+                    </div>
+                    <span asp-validation-for="BlogSlug" class="text-red-500 text-xs mt-1 block"></span>
+                    <p class="text-xs text-gray-400 mt-1">Solo letras minúsculas, números y guiones</p>
+                </div>
+
+                <div>
+                    <label asp-for="Password" class="block text-sm font-medium text-gray-700 mb-1">
+                        Contraseña
+                    </label>
+                    <input asp-for="Password" type="password"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm
+                                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                                  transition" />
+                    <span asp-validation-for="Password" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label asp-for="ConfirmPassword" class="block text-sm font-medium text-gray-700 mb-1">
+                        Confirmar contraseña
+                    </label>
+                    <input asp-for="ConfirmPassword" type="password"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm
+                                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                                  transition" />
+                    <span asp-validation-for="ConfirmPassword" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+            </div>
+
+            <button type="submit"
+                    class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-medium
+                           py-2.5 px-4 rounded-lg transition text-sm">
+                Crear mi blog
+            </button>
+        </form>
+    </div>
+
+    <p class="text-center text-sm text-gray-500 mt-6">
+        ¿Ya tienes cuenta?
+        <a asp-action="Login" class="text-blue-600 hover:underline font-medium">Inicia sesión</a>
+    </p>
+</div>
+
+</body>
+</html>

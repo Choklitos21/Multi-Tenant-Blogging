@@ -1,0 +1,50 @@
+﻿@model MyTenants.Application.DTOs.PublicPostDto
+@using MyTenants.Domain.Entities
+@{
+    var blog = ViewBag.Blog as Blog;
+    ViewData["Title"] = Model.Title;
+    Layout = "~/Views/Public/_LayoutPublic.cshtml";
+}
+
+<article>
+    <a href="/blog/@blog!.Slug"
+       class="text-sm opacity-50 hover:opacity-80 transition inline-block mb-8">
+        ← Volver al blog
+    </a>
+    
+    <div class="mb-6">
+        <span class="text-xs font-medium uppercase tracking-wider opacity-50">
+            @Model.CategoryName
+        </span>
+        <h1 class="text-3xl font-bold mt-2 leading-tight">@Model.Title</h1>
+        <time class="text-sm opacity-40 mt-2 block">
+            @Model.CreatedAt.ToString("dd MMMM yyyy")
+        </time>
+    </div>
+    
+    @if (Model.CoverImagePath is not null)
+    {
+        <img src="@Model.CoverImagePath"
+             alt="Portada de @Model.Title"
+             class="w-full rounded-2xl object-cover max-h-80 mb-8" />
+    }
+    
+    @if (!string.IsNullOrEmpty(Model.Summary))
+    {
+        <p class="text-lg opacity-70 mb-8 leading-relaxed border-l-4 pl-4"
+           style="border-color: var(--blog-accent)">
+            @Model.Summary
+        </p>
+    }
+    
+    <div class="prose prose-neutral max-w-none mt-6
+                prose-headings:font-bold
+                prose-a:underline
+                prose-pre:rounded-xl prose-pre:text-sm
+                prose-img:rounded-xl prose-img:mx-auto"
+         style="--tw-prose-body: var(--blog-text);
+                --tw-prose-headings: var(--blog-text);
+                --tw-prose-links: var(--blog-accent);">
+        @Html.Raw(Model.ContentHtml)
+    </div>
+</article>

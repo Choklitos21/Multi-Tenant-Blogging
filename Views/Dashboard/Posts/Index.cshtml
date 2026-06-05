@@ -1,0 +1,74 @@
+﻿@model List<MyTenants.Application.DTOs.PostListItemDto>
+@{ ViewData["Title"] = "Posts"; Layout = "~/Views/Dashboard/_LayoutDashboard.cshtml"; }
+
+<div class="max-w-4xl mx-auto">
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <a href="/dashboard" class="text-sm text-gray-500 hover:text-gray-700">← Mis blogs</a>
+            <h1 class="text-2xl font-bold text-gray-900 mt-2">Posts</h1>
+        </div>
+        <a asp-action="Create" asp-route-blogId="@ViewBag.BlogId"
+           class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm
+                  font-medium rounded-lg transition">
+            + Nuevo post
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="bg-white rounded-2xl border border-gray-200 p-12 text-center">
+            <p class="text-gray-400">No hay posts aún. Crea el primero.</p>
+        </div>
+    }
+    else
+    {
+        <div class="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-100">
+            @foreach (var post in Model)
+            {
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div>
+                        <p class="font-medium text-gray-900">@post.Title</p>
+                        <p class="text-xs text-gray-400 mt-0.5">
+                            @post.CategoryName ·
+                            @post.UpdatedAt.ToString("dd MMM yyyy")
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <form asp-action="TogglePublish"
+                              asp-route-blogId="@ViewBag.BlogId"
+                              asp-route-postId="@post.Id"
+                              method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit"
+                                    class="px-3 py-1.5 text-xs rounded-full border transition
+                                           @(post.IsPublished
+                                               ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
+                                               : "bg-gray-50 text-gray-500 border-gray-200 hover:bg-gray-100")">
+                                @(post.IsPublished ? "Publicado" : "Borrador")
+                            </button>
+                        </form>
+                        <a asp-action="Edit"
+                           asp-route-blogId="@ViewBag.BlogId"
+                           asp-route-postId="@post.Id"
+                           class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg
+                                  hover:bg-gray-50 transition">
+                            Editar
+                        </a>
+                        <form asp-action="Delete"
+                              asp-route-blogId="@ViewBag.BlogId"
+                              asp-route-postId="@post.Id"
+                              method="post"
+                              onsubmit="return confirm('¿Eliminar este post?')">
+                            @Html.AntiForgeryToken()
+                            <button type="submit"
+                                    class="px-3 py-1.5 text-sm text-red-600 border border-red-200
+                                           rounded-lg hover:bg-red-50 transition">
+                                Eliminar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

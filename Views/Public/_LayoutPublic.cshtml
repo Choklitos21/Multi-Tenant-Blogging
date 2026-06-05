@@ -1,0 +1,86 @@
+﻿@using MyTenants.Domain.Entities
+@using MyTenants.Domain.Enums
+
+@{
+    var blog = ViewBag.Blog as Blog;
+    var theme = blog?.Theme;
+
+    var fontClass = theme?.FontFamily switch
+    {
+        FontFamily.Merriweather => "font-merriweather",
+        FontFamily.SourceCodePro => "font-mono",
+        _ => "font-inter"
+    };
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — @(blog?.Name ?? "Blog")</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Source+Code+Pro:wght@400;600&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
+
+    @* Inyectamos el tema del blog como CSS variables *@
+    <style>
+        :root {
+            --blog-bg: @(theme?.BackgroundColor ?? "#ffffff");
+            --blog-text: @(theme?.PrimaryTextColor ?? "#111827");
+            --blog-accent: @(theme?.AccentColor ?? "#3b82f6");
+        }
+        body {
+            background-color: var(--blog-bg);
+            color: var(--blog-text);
+        }
+        a { color: var(--blog-accent); }
+        a:hover { opacity: 0.8; }
+    </style>
+</head>
+<body class="min-h-screen @fontClass">
+
+    <header class="border-b" style="border-color: color-mix(in srgb, var(--blog-text) 15%, transparent)">
+        <div class="max-w-3xl mx-auto px-6 py-8">
+            <div class="flex items-center gap-5">
+                @if (blog?.AvatarPath is not null)
+                {
+                    <img src="@blog.AvatarPath" alt="Avatar"
+                         class="w-16 h-16 rounded-full object-cover flex-shrink-0" />
+                }
+                else
+                {
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center
+                                text-2xl font-bold flex-shrink-0"
+                         style="background-color: color-mix(in srgb, var(--blog-accent) 15%, transparent);
+                                color: var(--blog-accent)">
+                        @(blog?.Name[0] ?? 'B')
+                    </div>
+                }
+                <div>
+                    <a href="/blog/@blog?.Slug"
+                       class="text-2xl font-bold hover:opacity-80 transition no-underline"
+                       style="color: var(--blog-text)">
+                        @blog?.Name
+                    </a>
+                    @if (!string.IsNullOrEmpty(blog?.Bio))
+                    {
+                        <p class="mt-1 text-sm opacity-70">@blog.Bio</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-6 py-10">
+        @RenderBody()
+    </main>
+
+    <footer class="max-w-3xl mx-auto px-6 py-8 text-center text-sm opacity-40">
+        @blog?.Name · Creado con MyTenants
+    </footer>
+
+</body>
+</html>

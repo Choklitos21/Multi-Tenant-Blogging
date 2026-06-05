@@ -1,0 +1,96 @@
+﻿@model MyTenants.Application.DTOs.BlogProfileDto
+@{ ViewData["Title"] = "Editar perfil"; Layout = "~/Views/Dashboard/_LayoutDashboard.cshtml"; }
+
+<div class="max-w-2xl mx-auto">
+    <div class="mb-8">
+        <a asp-action="Index" class="text-sm text-gray-500 hover:text-gray-700">← Volver</a>
+        <h1 class="text-2xl font-bold text-gray-900 mt-2">Editar perfil del blog</h1>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-200 p-8">
+        <form asp-action="EditProfile" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="All"
+                 class="mb-4 p-3 bg-red-50 text-red-700 rounded-lg text-sm hidden [&:not(:empty)]:block">
+            </div>
+
+            <div class="space-y-6">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-3">Avatar</label>
+                    <div class="flex items-center gap-5">
+                        <div id="avatar-preview"
+                             class="w-20 h-20 rounded-full bg-gray-100 border border-gray-200
+                                    overflow-hidden flex items-center justify-center
+                                    text-gray-400 text-2xl font-bold flex-shrink-0">
+                            @if (Model.AvatarPath is not null)
+                            {
+                                <img src="@Model.AvatarPath" alt="Avatar"
+                                     class="w-full h-full object-cover" />
+                            }
+                            else
+                            {
+                                <span>@(Model.Name.Length > 0 ? Model.Name[0].ToString() : "?")</span>
+                            }
+                        </div>
+                        <div>
+                            <input asp-for="AvatarFile" type="file"
+                                   accept=".jpg,.jpeg,.png,.webp"
+                                   class="block text-sm text-gray-500
+                                          file:mr-3 file:py-2 file:px-4
+                                          file:rounded-lg file:border file:border-gray-200
+                                          file:text-sm file:font-medium file:text-gray-700
+                                          file:bg-gray-50 hover:file:bg-gray-100
+                                          file:cursor-pointer file:transition" />
+                            <p class="text-xs text-gray-400 mt-1.5">JPG, PNG o WEBP · Máx 5 MB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label asp-for="Name" class="block text-sm font-medium text-gray-700 mb-1">
+                        Nombre del blog
+                    </label>
+                    <input asp-for="Name"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm
+                                  focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+                    <span asp-validation-for="Name" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">URL del blog</label>
+                    <div class="flex items-center px-4 py-2.5 bg-gray-50 border border-gray-200
+                                rounded-lg text-sm text-gray-500">
+                        /blog/@Model.Slug
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1">El slug no puede modificarse</p>
+                </div>
+
+                <div>
+                    <label asp-for="Bio" class="block text-sm font-medium text-gray-700 mb-1">
+                        Biografía
+                    </label>
+                    <textarea asp-for="Bio" rows="4"
+                              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm
+                                     focus:outline-none focus:ring-2 focus:ring-blue-500 transition
+                                     resize-none"></textarea>
+                    <span asp-validation-for="Bio" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-8 pt-6 border-t border-gray-100">
+                <a asp-action="EditTheme" asp-route-blogId="@Model.Id"
+                   class="text-sm text-blue-600 hover:underline">
+                    Personalizar tema →
+                </a>
+                <button type="submit"
+                        class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white
+                               text-sm font-medium rounded-lg transition">
+                    Guardar cambios
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

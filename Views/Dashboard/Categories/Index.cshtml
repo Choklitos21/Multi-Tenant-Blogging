@@ -1,0 +1,65 @@
+﻿@model List<MyTenants.Application.DTOs.CategoryDto>
+@{ ViewData["Title"] = "Categorías"; Layout = "~/Views/Dashboard/_LayoutDashboard.cshtml"; }
+
+<div class="max-w-3xl mx-auto">
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <a href="/dashboard" class="text-sm text-gray-500 hover:text-gray-700">← Mis blogs</a>
+            <h1 class="text-2xl font-bold text-gray-900 mt-2">Categorías</h1>
+        </div>
+        <a asp-action="Create" asp-route-blogId="@ViewBag.BlogId"
+           class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm
+                  font-medium rounded-lg transition">
+            + Nueva categoría
+        </a>
+    </div>
+
+    @if (TempData["Error"] is string errorMsg)
+    {
+        <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+            @errorMsg
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="bg-white rounded-2xl border border-gray-200 p-12 text-center">
+            <p class="text-gray-400">No hay categorías aún. Crea la primera.</p>
+        </div>
+    }
+    else
+    {
+        <div class="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-100">
+            @foreach (var cat in Model)
+            {
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div>
+                        <p class="font-medium text-gray-900">@cat.Name</p>
+                        <p class="text-xs text-gray-400">/@cat.Slug · @cat.PostCount posts</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a asp-action="Edit"
+                           asp-route-blogId="@ViewBag.BlogId"
+                           asp-route-categoryId="@cat.Id"
+                           class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg
+                                  hover:bg-gray-50 transition">
+                            Editar
+                        </a>
+                        <form asp-action="Delete"
+                              asp-route-blogId="@ViewBag.BlogId"
+                              asp-route-categoryId="@cat.Id"
+                              method="post"
+                              onsubmit="return confirm('¿Eliminar esta categoría?')">
+                            @Html.AntiForgeryToken()
+                            <button type="submit"
+                                    class="px-3 py-1.5 text-sm text-red-600 border border-red-200
+                                           rounded-lg hover:bg-red-50 transition">
+                                Eliminar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

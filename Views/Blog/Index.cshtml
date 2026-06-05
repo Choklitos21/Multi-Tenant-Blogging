@@ -1,0 +1,42 @@
+﻿@model List<MyTenants.Application.DTOs.PostListItemDto>
+@using MyTenants.Domain.Entities
+@{
+    var blog = ViewBag.Blog as Blog;
+    ViewData["Title"] = "Inicio";
+    Layout = "~/Views/Public/_LayoutPublic.cshtml";
+}
+
+@if (!Model.Any())
+{
+    <div class="text-center py-20 opacity-50">
+        <p class="text-lg">Este blog no tiene publicaciones aún.</p>
+    </div>
+}
+else
+{
+    <div class="space-y-8">
+        @foreach (var post in Model)
+        {
+            <article class="group">
+                <a href="/blog/@blog!.Slug/post/@post.Slug"
+                   class="block no-underline"
+                   style="color: inherit">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex-1">
+                            <span class="text-xs font-medium uppercase tracking-wider opacity-50">
+                                @post.CategoryName
+                            </span>
+                            <h2 class="text-xl font-bold mt-1 group-hover:opacity-70 transition">
+                                @post.Title
+                            </h2>
+                            <time class="text-sm opacity-40 mt-1 block">
+                                @post.UpdatedAt.ToString("dd MMMM yyyy")
+                            </time>
+                        </div>
+                    </div>
+                </a>
+                <hr class="mt-8" style="border-color: color-mix(in srgb, var(--blog-text) 10%, transparent)" />
+            </article>
+        }
+    </div>
+}

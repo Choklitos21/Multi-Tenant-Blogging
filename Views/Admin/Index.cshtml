@@ -1,0 +1,40 @@
+﻿@model MyTenants.Application.DTOs.PlatformStatsDto
+@{ ViewData["Title"] = "Dashboard"; Layout = "~/Views/Admin/_LayoutAdmin.cshtml"; }
+
+<div class="max-w-5xl mx-auto">
+    <div class="mb-8">
+        <h2 class="text-2xl font-bold text-white">Dashboard</h2>
+        <p class="text-gray-500 text-sm mt-1">Vista general de la plataforma</p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-gray-900 rounded-2xl border border-gray-800 p-6">
+            <p class="text-sm text-gray-500">Total usuarios</p>
+            <p class="text-4xl font-bold text-white mt-2">@Model.TotalUsers</p>
+        </div>
+        <div class="bg-gray-900 rounded-2xl border border-gray-800 p-6">
+            <p class="text-sm text-gray-500">Total blogs</p>
+            <p class="text-4xl font-bold text-white mt-2">@Model.TotalBlogs</p>
+        </div>
+        <div class="bg-gray-900 rounded-2xl border border-gray-800 p-6">
+            <p class="text-sm text-gray-500">Total posts</p>
+            <p class="text-4xl font-bold text-white mt-2">@Model.TotalPosts</p>
+        </div>
+        <div class="bg-gray-900 rounded-2xl border border-gray-800 p-6">
+            <p class="text-sm text-gray-500">Blogs activos</p>
+            <p class="text-4xl font-bold text-green-400 mt-2">@Model.ActiveBlogs</p>
+        </div>
+        <div class="bg-gray-900 rounded-2xl border border-gray-800 p-6">
+            <p class="text-sm text-gray-500">Blogs suspendidos</p>
+            <p class="text-4xl font-bold text-red-400 mt-2">@Model.SuspendedBlogs</p>
+        </div>
+    </div>
+
+    <div class="flex justify-end">
+        <a href="/admin/blogs"
+           class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm
+                  font-medium rounded-lg transition">
+            Ver todos los blogs →
+        </a>
+    </div>
+</div>
